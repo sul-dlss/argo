@@ -39,6 +39,6 @@ RSpec.describe 'Update serials metadata', :js do
 
     expect(page).to have_text('Serials metadata has been updated!')
 
-    expect(page).to have_text 'A Title, part 17, supplement'
+    expect(page).to have_text 'A Title. part 17, supplement'
   end
 end
