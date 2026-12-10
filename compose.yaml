@@ -21,14 +21,12 @@ services:
       SOLR_URL: http://solr:8983/solr/argo
       SETTINGS__ENABLED_FEATURES__CREATE_UR_ADMIN_POLICY: 'true'
       SETTINGS__SOLR__URL: http://solr:8983/solr/argo
-      SETTINGS__SURI__URL: http://suri:3000
       SETTINGS__RABBITMQ__ENABLED: 'false'
       SETTINGS__VERSION_SERVICE__SYNC_WITH_PRESERVATION: 'false'
       SETTINGS__REDIS_URL: redis://redis:6379/
       SETTINGS__ROBOTS_REDIS_URL: redis://redis:6379/
     depends_on:
       - db
-      - suri
       - redis
       - solr
 
@@ -65,20 +63,6 @@ services:
       - solr-precreate
       - argo
       - /myconfig
-
-  suri:
-    image: suldlss/suri-rails:latest
-    ports:
-      - 3002:3000
-    depends_on:
-      - db
-    environment:
-      DATABASE_NAME: suri
-      DATABASE_USERNAME: postgres
-      DATABASE_PASSWORD: sekret
-      DATABASE_HOSTNAME: db
-      DATABASE_PORT: 5432
-      RAILS_LOG_TO_STDOUT: 'true'
 
   db:
     image: postgres:15 # use the highest version that works with all the services herein
