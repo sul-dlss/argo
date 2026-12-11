@@ -10,10 +10,11 @@ class CocinaTitle
     (record.primary_title || record.all_titles.first)&.display_title.presence
   end
 
-  # Skips structural, since converting its files to a hash can be most of the work for an object with many files.
+  # Titles only need the description, plus identification for a digital serial's FOLIO part label
+  # (AdminPolicies have no identification).
   def self.cocina_display_record(cocina_object)
-    cocina_hash = cocina_object.attributes.except(:structural)
-                               .transform_values { |value| value.is_a?(Dry::Struct) ? value.to_h : value }
+    cocina_hash = { description: cocina_object.description.to_h }
+    cocina_hash[:identification] = cocina_object.identification.to_h if cocina_object.respond_to?(:identification)
     CocinaDisplay::CocinaRecord.new(cocina_hash.with_indifferent_access)
   end
   private_class_method :cocina_display_record
