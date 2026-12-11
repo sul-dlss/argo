@@ -132,7 +132,7 @@ class ApoController < ApplicationController
   private
 
   def collection_title_display(cocina_object)
-    title = Cocina::Models::Builders::TitleBuilder.build(cocina_object.description.title, catalog_links: cocina_object.identification.catalogLinks)
+    title = CocinaTitle.build(cocina_object).to_s
     "#{title.truncate(60, separator: /\s/)} (#{cocina_object.externalIdentifier.delete_prefix('druid:')})"
   end
 
