@@ -165,7 +165,7 @@ GEM
       super_diff
       thor
       zeitwerk (~> 2.1)
-    cocina_display (2.15.0)
+    cocina_display (3.0.0)
       activesupport (>= 7)
       edtf (~> 3.2)
       geo_coord (~> 0.2)
