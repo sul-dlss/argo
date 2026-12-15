@@ -100,4 +100,63 @@ RSpec.describe 'Search results' do
       expect(page).to have_css '.document-thumbnail a img'
     end
   end
+
+  describe 'searching access text fields' do
+    let(:access_statements) do
+      [
+        'Copyright Stanford University',
+        'Restricted until embargo lifted. Contact archives-help@stanford.edu or see https://library.stanford.edu/policies/access-terms. No reproducing without permission.'
+      ]
+    end
+
+    before do
+      solr_conn.delete_by_query("#{SolrDocument::FIELD_OBJECT_TYPE}:item")
+
+      solr_conn.add(
+        id: 'druid:bb111cc2222',
+        SolrDocument::FIELD_OBJECT_TYPE => 'item',
+        access_text_unstemmed_im: access_statements,
+        access_tenim: access_statements
+      )
+      solr_conn.add(
+        id: 'druid:dd333ee4444',
+        SolrDocument::FIELD_OBJECT_TYPE => 'item',
+        descriptive_text_nostem_i: 'Notes about the embargo period.',
+        descriptive_tiv: 'Notes about the embargo period.',
+        descriptive_teiv: 'Notes about the embargo period.'
+      )
+      solr_conn.add(
+        id: 'druid:ff555gg6666',
+        SolrDocument::FIELD_OBJECT_TYPE => 'item',
+        access_text_unstemmed_im: ['Reproduced with permission.'],
+        access_tenim: ['Reproduced with permission.']
+      )
+      solr_conn.commit
+    end
+
+    it 'matches words, email addresses, URLs, and English-stemmed variants' do
+      ['archives-help@stanford.edu',
+       'https://library.stanford.edu/policies/access-terms',
+       'restricting'].each do |query|
+        visit search_catalog_path(q: query, f: { SolrDocument::FIELD_OBJECT_TYPE => ['item'] })
+        expect(page).to have_css('dd.blacklight-id', text: 'druid:bb111cc2222')
+      end
+    end
+
+    it 'does not match quoted phrases across separate array values' do
+      visit search_catalog_path(q: '"Stanford University"', f: { SolrDocument::FIELD_OBJECT_TYPE => ['item'] })
+      expect(page).to have_css('dd.blacklight-id', text: 'druid:bb111cc2222')
+
+      visit search_catalog_path(q: '"University Restricted"', f: { SolrDocument::FIELD_OBJECT_TYPE => ['item'] })
+      expect(page).to have_no_css('dd.blacklight-id', text: 'druid:bb111cc2222')
+    end
+
+    it 'ranks descriptive matches above access matches and unstemmed above stemmed access matches' do
+      visit search_catalog_path(q: 'embargo', f: { SolrDocument::FIELD_OBJECT_TYPE => ['item'] })
+      expect(page).to have_text(/druid:dd333ee4444.*druid:bb111cc2222/m)
+
+      visit search_catalog_path(q: 'reproducing', f: { SolrDocument::FIELD_OBJECT_TYPE => ['item'] })
+      expect(page).to have_text(/druid:bb111cc2222.*druid:ff555gg6666/m)
+    end
+  end
 end
