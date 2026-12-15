@@ -1,7 +1,7 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    action_text-trix (2.1.19)
+    action_text-trix (2.1.21)
       railties
     actioncable (8.1.4.1)
       actionpack (= 8.1.4.1)
@@ -86,7 +86,7 @@ GEM
     bcrypt (3.1.22)
     bcrypt_pbkdf (1.1.2)
     benchmark (0.5.0)
-    better_html (2.2.0)
+    better_html (2.2.1)
       actionview (>= 7.0)
       activesupport (>= 7.0)
       ast (~> 2.0)
@@ -95,7 +95,7 @@ GEM
       smart_properties
     bigdecimal (3.3.1)
     bindex (0.8.1)
-    blacklight (7.43.2)
+    blacklight (7.43.3)
       deprecation
       globalid
       hashdiff
@@ -111,7 +111,7 @@ GEM
       blacklight (>= 7.18, < 9)
       deprecation
       rails (>= 7.1, < 9)
-    bootsnap (1.26.2)
+    bootsnap (1.27.0)
       msgpack (~> 1.5)
     brakeman (8.1.1)
       racc
@@ -186,8 +186,8 @@ GEM
     cssbundling-rails (1.4.3)
       railties (>= 6.0.0)
     csv (3.3.7)
-    date (3.6.0)
-    debug (1.11.1)
+    date (3.7.0)
+    debug (1.11.2)
       irb (~> 1.10)
       reline (>= 0.3.8)
     declarative (0.0.20)
@@ -222,7 +222,7 @@ GEM
       hashie
       nokogiri
       zeitwerk (~> 2.1)
-    drb (2.2.3)
+    drb (2.3.0)
     druid-tools (3.0.0)
     dry-core (1.2.0)
       concurrent-ruby (~> 1.0)
@@ -255,7 +255,7 @@ GEM
       activesupport (>= 3.0, < 9.0)
     equivalent-xml (0.6.0)
       nokogiri (>= 1.4.3)
-    erb (6.0.7)
+    erb (6.1.0)
     erb_lint (0.9.0)
       activesupport
       better_html (>= 2.0.1)
@@ -269,7 +269,7 @@ GEM
     factory_bot_rails (6.5.1)
       factory_bot (~> 6.5)
       railties (>= 6.1.0)
-    faraday (2.15.1)
+    faraday (2.16.0)
       faraday-net_http (>= 2.0, < 3.6)
       json
       logger
@@ -300,7 +300,7 @@ GEM
     hashdiff (1.3.0)
     hashie (6.0.0)
       logger
-    honeybadger (6.10.2)
+    honeybadger (6.10.3)
       logger
       ostruct
     http-cookie (1.1.6)
@@ -309,7 +309,7 @@ GEM
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     ice_nine (0.11.2)
-    io-console (0.9.5)
+    io-console (0.9.6)
     irb (1.19.0)
       pp (>= 0.6.0)
       prism (>= 1.3.0)
@@ -323,12 +323,12 @@ GEM
     jsbundling-rails (1.3.1)
       railties (>= 6.0.0)
     json (2.21.2)
-    jsonschema_rs (0.64.1)
+    jsonschema_rs (0.66.1)
       bigdecimal (>= 3.1, < 5)
       rb_sys (~> 0.9.130)
-    jsonschema_rs (0.64.1-arm64-darwin)
+    jsonschema_rs (0.66.1-arm64-darwin)
       bigdecimal (>= 3.1, < 5)
-    jsonschema_rs (0.64.1-x86_64-linux)
+    jsonschema_rs (0.66.1-x86_64-linux)
       bigdecimal (>= 3.1, < 5)
     kaminari (1.3.3)
       activesupport (>= 4.1.0)
@@ -386,10 +386,10 @@ GEM
       nokogiri-happymapper
     msgpack (1.8.7)
     multipart-post (2.4.1)
-    net-http (0.10.0)
+    net-http (0.11.0)
       net-protocol (>= 0.3.0)
       uri (>= 0.11.1)
-    net-imap (0.6.8)
+    net-imap (0.6.9)
       date
       net-protocol
     net-pop (0.1.2)
@@ -398,11 +398,11 @@ GEM
       timeout
     net-scp (4.2.2)
       net-ssh (>= 2.6.5, < 9.0.0)
-    net-sftp (4.2.0)
+    net-sftp (4.2.1)
       net-ssh (>= 5.0.0, < 9.0.0)
     net-smtp (0.5.2)
       net-protocol
-    net-ssh (8.2.0)
+    net-ssh (8.3.0)
       logger
       openssl (>= 3.2.0)
     nio4r (2.7.5)
@@ -418,7 +418,7 @@ GEM
       nokogiri (~> 1.5)
     okcomputer (1.20.0)
       benchmark
-    openssl (4.0.2)
+    openssl (4.1.0)
     optimist (3.2.1)
     orm_adapter (0.5.0)
     ostruct (0.6.3)
@@ -449,15 +449,15 @@ GEM
       moab-versioning (>= 5.0.0, < 7)
       zeitwerk (~> 2.1)
     prettyprint (0.2.1)
-    prism (2.1.0)
-    prism (2.1.0-arm64-darwin)
-    prism (2.1.0-x86_64-linux-gnu)
+    prism (2.3.0)
+    prism (2.3.0-arm64-darwin)
+    prism (2.3.0-x86_64-linux-gnu)
     propshaft (1.3.2)
       actionpack (>= 7.0.0)
       activesupport (>= 7.0.0)
       rack
     public_suffix (7.1.0)
-    puma (8.1.4)
+    puma (8.2.0)
       nio4r (~> 2.0)
     purl_fetcher-client (3.2.1)
       activesupport
@@ -510,7 +510,7 @@ GEM
       ffi (~> 1.0)
     rb_sys (0.9.130)
       rake-compiler-dock (= 1.12.0)
-    rbs (4.2.0)
+    rbs (4.3.0)
       logger
       prism (>= 1.6.0)
       tsort
@@ -519,7 +519,7 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    redis-client (0.31.0)
+    redis-client (0.32.0)
       connection_pool
     reform (2.6.2)
       disposable (>= 0.5.0, < 1.0.0)
@@ -529,8 +529,8 @@ GEM
       activemodel (>= 5.0)
       reform (>= 2.3.1, < 3.0.0)
     regexp_parser (2.13.4)
-    reline (0.7.0)
-      io-console (~> 0.5)
+    reline (0.8.0)
+      io-console (~> 0.9)
     representable (3.4.0)
       declarative (< 0.1.0)
       trailblazer-option (>= 0.1.1, < 0.2.0)
@@ -541,7 +541,7 @@ GEM
       actionpack (>= 7.0)
       railties (>= 7.0)
     retries (0.0.5)
-    rexml (3.4.5)
+    rexml (3.4.7)
     roo (3.0.0)
       base64 (~> 0.2)
       csv (~> 3)
@@ -626,7 +626,7 @@ GEM
       launchy
       zeitwerk
     securerandom (0.4.1)
-    selenium-webdriver (4.54.0)
+    selenium-webdriver (4.55.0)
       base64 (~> 0.2)
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
@@ -669,7 +669,7 @@ GEM
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
-    uri (1.1.2)
+    uri (1.1.3)
     useragent (0.16.11)
     view_component (3.27.0)
       activesupport (>= 5.2.0, < 8.2)
@@ -681,17 +681,17 @@ GEM
       actionview (>= 8.0.0)
       bindex (>= 0.4.0)
       railties (>= 8.0.0)
-    webmock (4.4.0)
+    webmock (5.1.0)
       addressable (>= 2.8.0)
       crack (>= 0.4.6)
-      diff-lcs (~> 1.3)
+      diff-lcs (>= 1.3, < 3)
       hashdiff (>= 0.4.0, < 2.0.0)
     websocket (1.2.11)
     websocket-driver (0.9.2)
       base64
       websocket-extensions (>= 0.2.0)
     websocket-extensions (0.3.0)
-    write_xlsx (1.15.1)
+    write_xlsx (1.15.5)
       nkf
       rubyzip (>= 2.4.0, < 4.0)
     xpath (3.2.0)
@@ -779,4 +779,4 @@ DEPENDENCIES
   zip_tricks
 
 BUNDLED WITH
-  4.1.1
+  4.1.2
