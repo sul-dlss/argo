@@ -76,7 +76,7 @@ class RegisterDruidsJob < BulkActionJob
         cocina_object.identification.barcode,
         cocina_object.identification.catalogLinks.first&.catalogRecordId,
         cocina_object.identification.sourceId,
-        Cocina::Models::Builders::TitleBuilder.build(cocina_object.description.title)
+        CocinaTitle.build(cocina_object)
       ]
     end
   end

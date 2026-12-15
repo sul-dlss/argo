@@ -27,7 +27,7 @@
           <td><%= dro.identification.barcode %></td>
           <td><%= dro.identification.catalogLinks.first&.catalogRecordId %></td>
           <td><%= dro.identification.sourceId %></td>
-          <td><%= Cocina::Models::Builders::TitleBuilder.build(dro.description.title) %></td>
+          <td><%= CocinaTitle.build(dro) %></td>
         </tr>
       <% end %>
       </tbody>
